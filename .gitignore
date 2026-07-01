@@ -72,5 +72,3 @@ temp/
 .DS_Store
 Thumbs.db
 
-# 사내한 설계문서 (외부 반출 제외)
-*.md
