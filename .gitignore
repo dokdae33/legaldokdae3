@@ -1,0 +1,76 @@
+# ============================================================
+# AI 법무·준법 지식관리시스템 (Legal KMS) .gitignore
+# 보안등급: 사내한 (Confidential)
+# ============================================================
+
+# ---------- 자격증명·환경변수 (절대 유출 금지) ----------
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+config.py
+config.local.py
+credentials.json
+# API 키: Claude API / 법제처 OPEN API / 구글검색 API 등
+
+# ---------- 기밀·대외비 문서 원본 (외부 반출 금지) ----------
+# 법무법인 자문결과, 계약서 원본, 소송전략, 인사·징계자료 등
+data/
+docs_raw/
+uploads/
+documents/
+*.pdf
+*.docx
+*.hwp
+*.xlsx
+# ※ 공개 가능한 샘플·양식은 별도 폴더(sample/)로 분리 후 예외 처리
+
+# ---------- Vector DB (ChromaDB) 실데이터 ----------
+chroma_db/
+chroma/
+*.chroma
+*.parquet
+
+# ---------- RDB (사용자·권한·로그·메타데이터) ----------
+*.sqlite3
+*.db
+db.sqlite3
+migrations/*.sql
+
+# ---------- OCR·임베딩 산출물·모델 캐시 ----------
+ocr_output/
+embeddings/
+models/
+*.model
+*.bin
+*.onnx
+.cache/
+
+# ---------- Python 가상환경·빌드 ----------
+venv/
+chroma_env/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ---------- 로그·임시·감사로그 ----------
+logs/
+*.log
+audit/
+tmp/
+temp/
+
+# ---------- IDE·OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 사내한 설계문서 (외부 반출 제외)
+*.md
